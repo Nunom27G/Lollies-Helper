@@ -1,0 +1,22 @@
+name: Hourly Reminder
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  send-message:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Discord Message
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+        run: |
+          API_URL="https://discord.com""/api/v10/channels/${CHANNEL_ID}/messages"
+          curl -X POST "$API_URL" \
+            -H "Authorization: Bot ${DISCORD_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -H "User-Agent: DiscordBot (https://straw.page, 1.0)" \
+            -d '{"content":"Get on gambler to claim your 3 free spins"}'
