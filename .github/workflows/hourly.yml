@@ -19,4 +19,4 @@ jobs:
             -H "Authorization: Bot ${DISCORD_TOKEN}" \
             -H "Content-Type: application/json" \
             -H "User-Agent: DiscordBot (https://straw.page, 1.0)" \
-            -d '{"content":"Get on gambler to claim your 3 free spins"}'
+            -d '{"content":"# Get on gambler to claim your 3 free spins"}'
